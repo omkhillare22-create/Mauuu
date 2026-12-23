@@ -17,6 +17,7 @@ jobs:
           for z in *.zip; do
             unzip -o "$z" -x ".github/*"
           done
+          python3 -c 'from pathlib import Path; p=Path("app/src/main/java/com/together/counter/MainActivity.kt"); p.write_text(p.read_text().replace("%dD"+chr(10)+"%02d", "%dD"+chr(92)+"n%02d")); x=Path("app/src/main/res/layout/activity_main.xml"); x.write_text(x.read_text().replace("0D"+chr(10)+"00:", "0D&#10;00:"))'
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -37,4 +38,4 @@ jobs:
         with:
           name: TogetherCounter-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
+      
