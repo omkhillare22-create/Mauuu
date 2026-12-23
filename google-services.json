@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "46457945863",
+    "project_id": "mauuu-b5d9b",
+    "storage_bucket": "mauuu-b5d9b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46457945863:android:469126069b0a375b78cfa2",
+        "android_client_info": {
+          "package_name": "com.together.counter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQq6MjYAivyocYXUqVwdXdlDnu8S36aqY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
