@@ -17,7 +17,26 @@ jobs:
           for z in *.zip; do
             unzip -o "$z" -x ".github/*"
           done
-          python3 -c 'from pathlib import Path; p=Path("app/src/main/java/com/together/counter/MainActivity.kt"); p.write_text(p.read_text().replace("%dD"+chr(10)+"%02d", "%dD"+chr(92)+"n%02d")); x=Path("app/src/main/res/layout/activity_main.xml"); x.write_text(x.read_text().replace("0D"+chr(10)+"00:", "0D&#10;00:"))'
+
+      - name: Apply custom updates and icon
+        run: |
+          [ -f "google-services.json" ] && cp -f google-services.json app/google-services.json
+          [ -f "strings.xml" ] && mkdir -p app/src/main/res/values && cp -f strings.xml app/src/main/res/values/strings.xml
+          [ -f "themes.xml" ] && mkdir -p app/src/main/res/values && cp -f themes.xml app/src/main/res/values/themes.xml
+          [ -f "activity_main.xml" ] && mkdir -p app/src/main/res/layout && cp -f activity_main.xml app/src/main/res/layout/activity_main.xml
+          if [ -f "MainActivity.kt" ]; then
+            sed -i 's/package com.mauuu.app/package com.together.counter/g' MainActivity.kt
+            mkdir -p app/src/main/java/com/together/counter
+            cp -f MainActivity.kt app/src/main/java/com/together/counter/MainActivity.kt
+          fi
+          if [ -f "ic_launcher.png" ]; then
+            rm -rf app/src/main/res/mipmap-anydpi-v26
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "app/src/main/res/$dir"
+              cp -f ic_launcher.png "app/src/main/res/$dir/ic_launcher.png"
+              cp -f ic_launcher.png "app/src/main/res/$dir/ic_launcher_round.png"
+            done
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -36,6 +55,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TogetherCounter-APK
+          name: Mauuu-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-      
+          
